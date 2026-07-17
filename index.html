@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Turn your photo, real pet, or brand mascot into a custom animated companion for Codex.">
+  <title>Hatchsmith — Custom pets for Codex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <nav>
+    <a class="brand" href="#top"><span class="brand-mark">H</span> HATCHSMITH</a>
+    <div class="nav-links"><a href="#process">Process</a><a href="#pricing">Pricing</a><button class="small-cta" data-order="Personal Pet">Commission yours</button></div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow"><span></span> CUSTOM CODEX COMPANIONS · 3-DAY DELIVERY</div>
+      <h1>Your favorite face,<br><em>hatched into Codex.</em></h1>
+      <p class="lead">Send a photo of yourself, your pet, or your brand mascot. Get a polished animated companion that reacts while your AI works.</p>
+      <div class="hero-actions">
+        <button class="primary" data-order="Personal Pet">Commission for $29 <b>→</b></button>
+        <a class="text-link" href="#sample">See all 4 work states ↓</a>
+      </div>
+      <div class="trust"><span>✓ Codex-ready files</span><span>✓ 1 revision included</span><span>✓ No code access</span></div>
+      <figure id="sample" class="hero-art">
+        <img src="assets/cyber-cat-hero.png" alt="Original cyber cat shown working, asking for input, celebrating, and encountering an error">
+        <figcaption><b>CYBER CAT / 001</b><span>Original sample artwork — not a stock character</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="states">
+      <div><b>01</b><span>RUNNING</span><p>Your companion gets to work.</p></div>
+      <div><b>02</b><span>NEEDS INPUT</span><p>A clear, charming nudge.</p></div>
+      <div><b>03</b><span>READY</span><p>A tiny victory worth noticing.</p></div>
+      <div><b>04</b><span>BLOCKED</span><p>Even errors get personality.</p></div>
+    </section>
+
+    <section id="process" class="process">
+      <div class="section-label">THE COMMISSION</div>
+      <h2>From one reference<br>to a living little worker.</h2>
+      <div class="steps">
+        <article><span>1</span><h3>Send a reference</h3><p>A clear photo, avatar, sketch, or brand mascot. Tell us the personality and colors to preserve.</p></article>
+        <article><span>2</span><h3>We animate it</h3><p>We design the full Codex-compatible 8×9 sprite atlas and manually check all core states.</p></article>
+        <article><span>3</span><h3>Install & wake</h3><p>Receive a ready-to-install kit with preview, manifest, sprite sheet, and a one-minute guide.</p></article>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <div class="price-card featured">
+        <div><span class="badge">FOR PEOPLE & PETS</span><h3>Personal Hatch</h3><p>Your face, avatar, cat, dog, or favorite original character.</p></div>
+        <div class="price"><sup>$</sup>29 <small>USD · one time</small></div>
+        <ul><li>Complete animated pet kit</li><li>4 task states + movement</li><li>One focused revision</li><li>3-day delivery</li><li>Personal-use license</li></ul>
+        <button class="primary full" data-order="Personal Pet">Start my commission →</button>
+      </div>
+      <div class="price-card">
+        <div><span class="badge">FOR TEAMS & BRANDS</span><h3>Mascot Hatch</h3><p>Turn your product mascot into a Codex companion for the whole team.</p></div>
+        <div class="price"><sup>$</sup>99 <small>USD · one time</small></div>
+        <ul><li>Everything in Personal Hatch</li><li>Brand color matching</li><li>Two focused revisions</li><li>Commercial team license</li><li>Priority delivery</li></ul>
+        <button class="secondary full" data-order="Brand Mascot">Hatch our mascot →</button>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="section-label">BEFORE YOU ORDER</div>
+      <details open><summary>What exactly will I receive?</summary><p>A ZIP containing <code>pet.json</code>, a Codex-compatible <code>spritesheet.webp</code>, preview image, and installation instructions.</p></details>
+      <details><summary>Do you need access to my code or Codex account?</summary><p>No. We only create the visual asset package. You install it locally, and the pet never receives your code.</p></details>
+      <details><summary>Can you make famous anime or game characters?</summary><p>We only accept characters you own or have permission to use. We can create an original character with a similar mood, never a copied IP.</p></details>
+      <details><summary>Is this an official OpenAI product?</summary><p>No. Hatchsmith is an independent creative service and is not affiliated with, endorsed by, or sponsored by OpenAI.</p></details>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#top"><span class="brand-mark">H</span> HATCHSMITH</a><p>Independent custom artwork for Codex users.<br>Codex and OpenAI are trademarks of their respective owner.</p><span>© 2026 Hatchsmith</span></footer>
+
+  <dialog id="orderDialog">
+    <button class="close" aria-label="Close">×</button>
+    <div class="dialog-kicker">COMMISSION REQUEST</div>
+    <h2>Let’s hatch yours.</h2>
+    <p>Complete the brief below. We’ll open a commission request for you—do not include private images or personal information yet.</p>
+    <form id="orderForm">
+      <input type="hidden" id="plan" name="plan">
+      <label>Your name<input id="name" name="name" autocomplete="name" required></label>
+      <label>What should we turn into a pet?<select id="type" name="type"><option>My real pet</option><option>My avatar or photo</option><option>My original character</option><option>Our brand mascot</option></select></label>
+      <label>Describe the look and personality<textarea id="brief" name="brief" rows="4" placeholder="A sleepy orange cat who becomes intensely focused while working…" required></textarea></label>
+      <button class="primary full" type="submit">Prepare order request →</button>
+      <small>No payment is taken here. We confirm suitability and provide a private upload plus checkout link.</small>
+    </form>
+  </dialog>
+  <div id="toast" role="status">Order brief copied</div>
+  <script src="app.js"></script>
+</body>
+</html>
